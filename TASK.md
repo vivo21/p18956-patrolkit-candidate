@@ -88,7 +88,7 @@ verifier 会创建测试数据库并自动执行 `seed_patrol`，每次首次运
 - 键集游标格式：URL 安全的 base64（去填充）编码
   `<created_at 的 UTC ISO-8601 字符串>|<id>`；`next_cursor` 在没有下一页时为 `null`。
   客户端重复传入相同筛选参数并附带 `cursor`。游标无效时返回 400。
-- 列表行查询必须是常数条 SQL（不含计数查询时不超过 2 条）：计数可用 1 条 `COUNT`，
+- 列表页与列表 API 的总 SQL 条数不超过 2 条（包含计数查询）：计数可用 1 条 `COUNT`，
   行查询用 `select_related` 或等价 JOIN 一次取回站点/设备/巡检人，并在同一条 SQL 中完成照片数聚合
   （annotate、子查询或等价 SQL；不得逐行查询照片数）。
 - `page_size` 非整数、小于 1、大于 100，`status` 非法，日期格式非法，`date_from > date_to`，
@@ -201,7 +201,7 @@ id,title,status,priority,site,device_code,device_name,assignee,photo_count,creat
 ```
 
 初始 workspace 在 26 例上为 22 failed / 4 passed（通过：空列表、分页首页、看板指标对账、
-导出 CSV 行数）。正确实现必须 26 passed；两套独立实现与合法空白/格式差异都必须通过；
+导出 CSV 行数）。正确实现必须 26 passed；汇总表实现与物化视图实现都必须通过；
 不完整实现与规避样本必须被对应行为断言拒绝，例如：
 
 - 只加缓存不改 SQL：冷启动首查仍然 N+1，列表查询预算例失败；
