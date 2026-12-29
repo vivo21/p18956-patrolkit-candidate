@@ -38,7 +38,7 @@
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt        # Windows
 # .venv/bin/python -m pip install -r requirements.txt          # POSIX
-export PGPASSWORD='...' PGPORT=5433 PGHOST=127.0.0.1 PGUSER=postgres PGDATABASE=patrolkit
+export PGPASSWORD="$LOCAL_PG_PASSWORD" PGPORT=5433 PGHOST=127.0.0.1 PGUSER=postgres PGDATABASE=patrolkit
 python manage.py migrate
 python manage.py seed_patrol
 python manage.py runserver 0.0.0.0:8209

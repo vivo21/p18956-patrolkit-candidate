@@ -25,7 +25,7 @@
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
-export PGPASSWORD='...' PGPORT=5433 PGHOST=127.0.0.1 PGUSER=postgres PGDATABASE=patrolkit
+export PGPASSWORD="$LOCAL_PG_PASSWORD" PGPORT=5433 PGHOST=127.0.0.1 PGUSER=postgres PGDATABASE=patrolkit
 python manage.py migrate
 python manage.py seed_patrol
 python manage.py runserver 0.0.0.0:8209
@@ -45,7 +45,7 @@ python manage.py runserver 0.0.0.0:8209
 如果使用已有 PostgreSQL 17.6（例如 5433）可设置：
 
 ```bash
-PG_EXTERNAL=1 PGPORT=5433 PGPASSWORD='...' PGUSER=postgres PGDATABASE=patrolkit_verify \
+PG_EXTERNAL=1 PGPORT=5433 PGPASSWORD="$LOCAL_PG_PASSWORD" PGUSER=postgres PGDATABASE=patrolkit_verify \
   python verifier/run.py
 ```
 
