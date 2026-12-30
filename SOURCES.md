@@ -41,6 +41,13 @@ verifier 不依赖它。
 psycopg 的实际许可证为 `LGPL-3.0-only`（不是 BSD/MIT），以未修改的依赖形式使用；
 许可证与版权声明随依赖分发。其余组件均按上表许可证提供。
 
+## 离线 wheelhouse
+
+`wheelhouse/` 包含 18 个未修改的上游 wheel，覆盖 CPython 3.13 的 Windows x86_64 与
+Linux x86_64 运行/测试依赖（Django 5.1.15、psycopg[binary] 3.3.11、pytest 8.4.2、
+pytest-django 4.11.1 及传递依赖）；许可证见上表；`wheelhouse/SHA256SUMS.txt` 记录 SHA-256；
+`scripts/build_wheelhouse.py` 可重建。可选 django-debug-toolbar 不在 wheelhouse 中。
+
 ## 凭证与隐私
 
 本仓库不包含 ClawHunt API key、GitHub token、数据库口令或任何有效凭证；
